@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Large media
+*.mp4
+*.h264
+*.npy
+*.npz
+
+# Model weights
+*.pt
+*.onnx
+*.tflite
+
+# Data: ignore everything (raw clips included) except the files re-included below
+data/**
+!data/README.md
+!data/sample/
+!data/sample/**
+!data/label_corrections.csv
+!data/hand_marks.csv
+
+# Environment files / secrets
+.env
+.env.*
+
+# Other caches and OS files
+.mypy_cache/
+.ruff_cache/
+Thumbs.db
+
+# More model weights and large media
+*.pth
+*.ckpt
+*.h5
+*.wav
+!pi/vision/model_hog_lr.npz

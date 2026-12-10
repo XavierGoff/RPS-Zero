@@ -1,0 +1,7 @@
+round,policy,outcome,predicted_shoot_s,sh_s,vowel_s,confirmed_s,first_readable_s,readable_gesture,commit_s,commit_how,gesture,confidence,vision_age_ms,p_rock,p_paper,p_scissors,p_none,fallback,move,throw_s,est_finish_s,readable_after_vowel_ms,commit_after_readable_ms,finish_after_sh_ms,finish_after_vowel_ms,finish_after_predicted_ms,human_throw,note
+1,hold,win,5.06,4.83,4.98,5.06,5.017,paper,5.049,paper on 3 frames in a row,paper,0.9,15,0.033,0.9,0.033,0.033,,scissors,5.049,5.349,37,32,519,369,289,paper 0.90,
+2,hold,win,9.965,9.77,9.91,9.99,9.95,scissors,9.987,scissors on 3 frames in a row,scissors,0.88,20,0.04,0.04,0.88,0.04,,rock,9.987,10.187,40,37,417,277,222,scissors 0.88,
+3,hold,win,14.545,14.38,14.52,14.6,14.608,rock,14.72,rock on 12 frames in a row,rock,0.93,20,0.93,0.023,0.023,0.023,,paper,14.72,14.97,88,111,590,450,425,rock 0.93,
+4,hold,win,18.335,18.15,18.27,18.35,18.517,paper,18.537,deadline: paper,paper,0.85,20,0.05,0.85,0.05,0.05,,scissors,18.537,18.837,247,20,687,567,502,paper 0.85,
+5,hold,unclear,22.35,22.18,22.31,22.39,,,22.553,deadline: fallback,rock,0.92,353,0.92,0.027,0.027,0.027,stale (353 ms old),rock,22.554,22.754,,,574,444,404,unclear (stale (855 ms old)),
+6,hold,unclear,26.87,26.72,26.86,26.94,,,27.07,deadline: fallback,scissors,0.45,20,0.183,0.183,0.45,0.183,low confidence (0.45),scissors,27.07,27.37,,,650,510,500,unclear (low confidence (0.45)),

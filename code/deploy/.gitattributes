@@ -1,0 +1,2 @@
+# Run on the Pi: bash and systemd need LF line endings, even in a Windows checkout
+* text eol=lf

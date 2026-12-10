@@ -1,0 +1,9 @@
+{
+  "thumb": {"channel": 9, "open_us": 1650, "closed_us": 600},
+  "index": {"channel": 15, "open_us": 1690, "closed_us": 3060},
+  "middle": {"channel": 2, "open_us": 2300, "closed_us": 600},
+  "ring": {"channel": 8, "open_us": 2095, "closed_us": 595},
+  "pinky": {"channel": 4, "open_us": 1900, "closed_us": 600},
+  "wrist": {"channel": 6, "open_us": 1670, "closed_us": 2770, "palm_up_us": 2920},
+  "elbow": {"channel": 7, "open_us": 2020, "closed_us": 2420}
+}

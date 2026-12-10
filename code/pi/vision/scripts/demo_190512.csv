@@ -1,0 +1,47 @@
+# Scripted FakeVision for data/laptop_audio/p00/voice_20261111-190512.wav
+#   python pi/main.py --audio file data/laptop_audio/p00/voice_20261111-190512.wav --vision-mode scripted
+#
+# time_s is from the start of the run (= the start of the recording). From a
+# row's time until the next row, the camera sees that label with that confidence.
+# "freeze" stalls the camera until the next row.
+#
+# The human pumps a fist (seen as rock) from just before beat 1 and only forms
+# their throw just after the vowel of "shoot" - never before. Round times, from
+# python pi/audio/cadence.py --file on this clip:
+#   round  beat 1  'sh'    vowel   predicted SHOOT  SHOOT confirmed
+#   1      3.26    4.83    4.98    5.060            5.06
+#   2      8.24    9.77    9.91    9.965            9.99
+#   3     12.88   14.38   14.52   14.545           14.60
+#   4     16.67   18.15   18.27   18.335           18.35
+#   5     20.64   22.18   22.31   22.350           22.39
+#   6     25.25   26.72   26.86   26.870           26.94
+time_s,label,confidence
+0.00,none,0.95
+# Round 1: paper forms 30 ms after the vowel -> held 3 frames -> scissors (win)
+3.10,rock,0.92
+5.01,paper,0.90
+6.20,none,0.95
+# Round 2: scissors forms 40 ms after the vowel -> rock (win)
+8.10,rock,0.92
+9.95,scissors,0.88
+11.00,none,0.95
+# Round 3: the fist stays. It only counts as rock on frames after SHOOT is
+#          confirmed (14.60), held 12 frames -> paper (win)
+12.75,rock,0.93
+15.80,none,0.95
+# Round 4: a slow, blurred throw: the model can't tell (none) from the vowel
+#          until paper resolves 175 ms after the predicted SHOOT, just before
+#          the 200 ms deadline -> committed at the deadline on that one frame
+#          -> scissors (win, but late)
+16.55,rock,0.92
+18.27,none,0.60
+18.51,paper,0.85
+19.60,none,0.95
+# Round 5: the camera freezes before SHOOT -> stale at the deadline -> random fallback
+20.50,rock,0.92
+22.20,freeze
+23.50,none,0.95
+# Round 6: an unclear throw (low confidence) -> random fallback at the deadline
+25.10,rock,0.92
+26.90,scissors,0.45
+28.00,none,0.95

@@ -1,0 +1,10 @@
+# Training dependencies (laptop only: nothing here goes to the Pi).
+# Unpinned placeholders – versions to be pinned once tested.
+numpy
+opencv-python
+torch
+matplotlib
+# The baseline (baseline_lopo.py). It was run with the Anaconda Python, which
+# already has these (scikit-learn 1.7.2, scikit-image 0.25.2 when first run).
+scikit-learn
+scikit-image

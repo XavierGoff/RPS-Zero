@@ -1,0 +1,83 @@
+==============================================================================
+VISION BASELINE: HOG + logistic regression, leave one person out
+Run 2026-11-20 00:34 with Python 3.13.9 at ~\anaconda3\python.exe (Anaconda/conda); numpy 2.3.5, scikit-image 0.25.2, scikit-learn 1.7.2, matplotlib 3.10.6
+Data: 76 clips (p01 16, p02 20, p03 20, p05 20); rock 18, paper 19, scissors 20, idle 19
+Label corrections (data\label_corrections.csv): p02/rock_000.npz -> scissors
+Each clip: one frame every 20 ms from SHOOT -0.5 s to +0.9 s; HOG of 160x120, 5940 numbers per frame
+None of the three windows was tuned on test people: all three were fixed in advance, and all are reported.
+NOTE: The SHOOT cue time is when record_pi.py sent the cue to the screen over Raspberry Pi Connect. The display delay was never measured, so every 'ms after SHOOT' here may be shifted: the player saw the cue later than t = 0.
+==============================================================================
+
+WINDOW +0.2-0.7 s after SHOOT (trained on these frames; each test clip's answer averages them)
+  4-class, all 76 clips (chance 25%):      22/76 = 29% (95% CI 20%-40%)
+  3-class, the 57 throw clips (chance 33%): 27/57 = 47% (95% CI 35%-60%)
+  throw clips the 4-class answer calls idle: 30/57
+  per test person (trained on the other three):
+    p01   4-class  6/16 =  38%    3-class  6/12 =  50%
+    p02   4-class  4/20 =  20%    3-class  6/15 =  40%
+    p03   4-class  9/20 =  45%    3-class  8/15 =  53%
+    p05   4-class  3/20 =  15%    3-class  7/15 =  47%
+  confusion, 4-class (all clips):
+    true \ answer          rock     paper  scissors      idle
+    rock                      6         1         4         7
+    paper                     3         4         1        11
+    scissors                  3         1         4        12
+    idle                      6         3         2         8
+  confusion, 3-class (throw clips, idle ignored):
+    true \ answer          rock     paper  scissors
+    rock                     11         3         4
+    paper                     5        11         3
+    scissors                  9         6         5
+  leak check, training labels shuffled (3 times): 4-class 24%, 3-class 29% (should be near 25% and 33%)
+
+WINDOW +0.4-0.9 s after SHOOT (trained on these frames; each test clip's answer averages them)
+  4-class, all 76 clips (chance 25%):      22/76 = 29% (95% CI 20%-40%)
+  3-class, the 57 throw clips (chance 33%): 25/57 = 44% (95% CI 32%-57%)
+  throw clips the 4-class answer calls idle: 30/57
+  per test person (trained on the other three):
+    p01   4-class  6/16 =  38%    3-class  7/12 =  58%
+    p02   4-class  4/20 =  20%    3-class  4/15 =  27%
+    p03   4-class  9/20 =  45%    3-class  8/15 =  53%
+    p05   4-class  3/20 =  15%    3-class  6/15 =  40%
+  confusion, 4-class (all clips):
+    true \ answer          rock     paper  scissors      idle
+    rock                      6         0         4         8
+    paper                     1         5         3        10
+    scissors                  3         2         3        12
+    idle                      4         5         2         8
+  confusion, 3-class (throw clips, idle ignored):
+    true \ answer          rock     paper  scissors
+    rock                     11         3         4
+    paper                     5         9         5
+    scissors                 12         3         5
+  leak check, training labels shuffled (3 times): 4-class 25%, 3-class 31% (should be near 25% and 33%)
+
+WINDOW +0.6-0.9 s after SHOOT (trained on these frames; each test clip's answer averages them)
+  4-class, all 76 clips (chance 25%):      23/76 = 30% (95% CI 21%-41%)
+  3-class, the 57 throw clips (chance 33%): 27/57 = 47% (95% CI 35%-60%)
+  throw clips the 4-class answer calls idle: 31/57
+  per test person (trained on the other three):
+    p01   4-class  6/16 =  38%    3-class  7/12 =  58%
+    p02   4-class  4/20 =  20%    3-class  7/15 =  47%
+    p03   4-class 11/20 =  55%    3-class  9/15 =  60%
+    p05   4-class  2/20 =  10%    3-class  4/15 =  27%
+  confusion, 4-class (all clips):
+    true \ answer          rock     paper  scissors      idle
+    rock                      6         1         3         8
+    paper                     0         4         4        11
+    scissors                  2         2         4        12
+    idle                      3         4         3         9
+  confusion, 3-class (throw clips, idle ignored):
+    true \ answer          rock     paper  scissors
+    rock                     11         4         3
+    paper                     5         8         6
+    scissors                  9         3         8
+  leak check, training labels shuffled (3 times): 4-class 25%, 3-class 36% (should be near 25% and 33%)
+
+Took 31 s to load, 15 s to train and test.
+
+Saved in results\vision_baseline_20261120-003350:
+  summary.txt (this), predictions.csv, accuracy_over_time.csv
+  accuracy_over_time_0.2-0.7s.png
+  accuracy_over_time_0.4-0.9s.png
+  accuracy_over_time_0.6-0.9s.png

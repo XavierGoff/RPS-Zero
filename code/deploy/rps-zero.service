@@ -1,0 +1,23 @@
+[Unit]
+Description=RPS-Zero: the rock-paper-scissors robot's game (deploy/run_demo.sh)
+# Only local hardware: the I2C buses, the glove and the OLED. No network needed, so
+# no network-online.target: it starts once the base system is up (the I2C device
+# nodes exist after the kernel modules are loaded).
+After=basic.target systemd-modules-load.service
+
+[Service]
+Type=simple
+User=rpszero
+WorkingDirectory=/home/rpszero/rps-hand-glove
+ExecStart=/bin/bash /home/rpszero/rps-hand-glove/deploy/run_demo.sh
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+# systemctl stop, a shutdown: SIGTERM, which main.py handles as Ctrl+C (the hand to
+# REST and limp, the OLED off, the CSV closed). That takes about a second.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
