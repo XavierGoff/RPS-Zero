@@ -21,7 +21,7 @@ The arm has three motions: an MG90 **pumps** the forearm through a 3:1 gear redu
 | Straight | Straight | Paper | Scissors |
 | Bent | Bent | Rock | Paper |
 | Straight | Bent | Scissors | Rock |
-| Bent | Straight | Paper *(edge case)* | Scissors |
+| Bent | Straight | Unknown — not a throw | No move (waits for a real shape) |
 
 ## Hardware
 
